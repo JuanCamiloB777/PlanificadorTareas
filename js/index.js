@@ -1,4 +1,5 @@
-// ===== Instancia de TaskManager (Tarea 4 / Tarea 5) =====
+// ===== Instancia de TaskManager =====
+// El constructor recupera automáticamente las tareas guardadas en localStorage.
 const taskManager = new TaskManager();
 console.log(taskManager.tasks);
 
@@ -41,60 +42,38 @@ function limpiarErrores() {
   });
 }
 
-// ===== Tarea 4 - Parte 2: marcar / desmarcar como completada =====
-function alternarEstado(tarjeta, tarea, botonEstado, indicadorEstado) {
-  const completada = tarjeta.classList.toggle("tareaCompletada");
+// ===== Eventos de la Lista de Tareas =====
+// Un solo listener para todas las tarjetas (delegación de eventos).
+listaTarjetas.addEventListener("click", (event) => {
+  // Tarea 4 - Parte 2: marcar / desmarcar como completada
+  if (event.target.classList.contains("toggle-button")) {
+    const parentTask = event.target.closest("[data-task-id]");
+    const taskId = Number(parentTask.dataset.taskId);
+    const tarea = taskManager.tasks.find((t) => t.id === taskId);
 
-  tarea.status = completada ? "COMPLETADA" : "PORHACER";
-  indicadorEstado.textContent = completada ? "Completada" : "Pendiente";
-  botonEstado.textContent = completada ? "Marcar pendiente" : "Marcar completada";
-}
+    if (!tarea) {
+      return;
+    }
 
-// ===== Pintar una tarea en la lista =====
-function crearTarjeta(tarea) {
-  const tarjeta = document.createElement("div");
-  tarjeta.className = "card mb-3";
-  tarjeta.dataset.id = tarea.id;
+    tarea.status = tarea.status === "COMPLETADA" ? "PORHACER" : "COMPLETADA";
 
-  const encabezado = document.createElement("div");
-  encabezado.className = "card-header d-flex justify-content-between align-items-center";
+    taskManager.save();
+    taskManager.render();
+    return;
+  }
 
-  const prioridad = document.createElement("span");
-  prioridad.textContent = tarea.priority || "Sin prioridad";
+  // Tarea 6: eliminar la tarea seleccionada
+  if (event.target.classList.contains("delete-button")) {
+    // closest() busca el contenedor que tiene data-task-id, igual que
+    // parentElement pero sin depender de cuántos niveles tenga la tarjeta.
+    const parentTask = event.target.closest("[data-task-id]");
+    const taskId = Number(parentTask.dataset.taskId);
 
-  const indicadorEstado = document.createElement("span");
-  indicadorEstado.className = "estadoTarea";
-  indicadorEstado.textContent = tarea.status === "COMPLETADA" ? "Completada" : "Pendiente";
-
-  encabezado.append(prioridad, indicadorEstado);
-
-  const cuerpo = document.createElement("div");
-  cuerpo.className = "card-body";
-
-  const titulo = document.createElement("h4");
-  titulo.className = "card-title";
-  titulo.textContent = tarea.name;
-
-  const textoDescripcion = document.createElement("p");
-  textoDescripcion.className = "card-text";
-  textoDescripcion.textContent = tarea.description;
-
-  const textoFecha = document.createElement("p");
-  textoFecha.className = "card-text";
-  textoFecha.textContent = tarea.dueDate ? `Fecha de entrega: ${tarea.dueDate}` : "";
-
-  const botonEstado = document.createElement("button");
-  botonEstado.type = "button";
-  botonEstado.className = "estiloBotton";
-  botonEstado.textContent = "Marcar completada";
-  botonEstado.addEventListener("click", () => {
-    alternarEstado(tarjeta, tarea, botonEstado, indicadorEstado);
-  });
-
-  cuerpo.append(titulo, textoDescripcion, textoFecha, botonEstado);
-  tarjeta.append(encabezado, cuerpo);
-  listaTarjetas.append(tarjeta);
-}
+    taskManager.deleteTask(taskId);
+    taskManager.save();
+    taskManager.render();
+  }
+});
 
 // ===== Tarea 5: registrar tareas desde el formulario =====
 newTaskForm.addEventListener("submit", (event) => {
@@ -139,10 +118,14 @@ newTaskForm.addEventListener("submit", (event) => {
   console.log("Tarea registrada:", nuevaTarea);
   console.log("taskManager.tasks:", taskManager.tasks);
 
-  crearTarjeta(nuevaTarea);
+  taskManager.save();
+  taskManager.render();
 
   // Limpiar el formulario y la prioridad seleccionada.
   newTaskForm.reset();
   prioridadSeleccionada = "";
   botonesPrioridad.forEach((b) => b.classList.remove("prioridadActiva"));
 });
+
+// ===== Mostrar las tareas guardadas al cargar la página =====
+taskManager.render();

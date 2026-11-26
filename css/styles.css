@@ -46,6 +46,18 @@
     font-size: 0.8rem;
 }
 
+/* Acciones de cada tarjeta (Tarea 6) */
+.card-actions{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.card-actions .estiloBotton{
+    margin-top: 0;
+}
+
 /* Botones de prioridad y de estado */
 .prioridadBoton{
     margin: 2px;
