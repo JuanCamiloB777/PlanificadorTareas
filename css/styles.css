@@ -26,6 +26,24 @@
 
 #enviarFormulario{
     margin: 5%;
+    padding: 6px 18px;
+    border: 1px solid #6c757d;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #212529;
+    cursor: pointer;
+}
+
+#enviarFormulario:hover{
+    background-color: #f1f1f1;
+}
+
+/* Mensajes de validación del formulario (Tarea 5) */
+.errorCampo{
+    display: block;
+    min-height: 1rem;
+    color: #dc3545;
+    font-size: 0.8rem;
 }
 
 /* Botones de prioridad y de estado */

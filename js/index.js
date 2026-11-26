@@ -1,15 +1,18 @@
-// ===== Tarea 4 - Parte 1: instancia de TaskManager =====
-// Se crea la instancia y se muestra la colección en consola (debe salir []).
+// ===== Instancia de TaskManager (Tarea 4 / Tarea 5) =====
 const taskManager = new TaskManager();
 console.log(taskManager.tasks);
 
 // ===== Elementos del formulario y de la lista =====
-const tarea = document.querySelector("#tarea");
-const descripcionTarea = document.querySelector("#descripcion");
-const entregaFecha = document.querySelector("#entregaFecha");
+const newTaskForm = document.querySelector("#newTaskForm");
+const campoTarea = document.querySelector("#tarea");
+const campoDescripcion = document.querySelector("#descripcion");
+const campoFecha = document.querySelector("#entregaFecha");
 const botonesPrioridad = document.querySelectorAll(".prioridadBoton");
-const enviar = document.querySelector("#enviarFormulario");
 const listaTarjetas = document.querySelector("#listaTarjetas");
+
+const errorTarea = document.querySelector("#errorTarea");
+const errorDescripcion = document.querySelector("#errorDescripcion");
+const errorFecha = document.querySelector("#errorFecha");
 
 let prioridadSeleccionada = "";
 
@@ -18,43 +21,50 @@ botonesPrioridad.forEach((boton) => {
   boton.addEventListener("click", () => {
     prioridadSeleccionada = boton.textContent.trim();
 
-    // Quita el resaltado del botón anterior y resalta el elegido.
     botonesPrioridad.forEach((b) => b.classList.remove("prioridadActiva"));
     boton.classList.add("prioridadActiva");
   });
 });
 
+// ===== Validación =====
+function marcarError(campo, contenedorError, mensaje) {
+  campo.classList.add("is-invalid");
+  contenedorError.textContent = mensaje;
+}
+
+function limpiarErrores() {
+  [campoTarea, campoDescripcion, campoFecha].forEach((campo) => {
+    campo.classList.remove("is-invalid");
+  });
+  [errorTarea, errorDescripcion, errorFecha].forEach((error) => {
+    error.textContent = "";
+  });
+}
+
 // ===== Tarea 4 - Parte 2: marcar / desmarcar como completada =====
-function alternarEstado(tarjeta, botonEstado, indicadorEstado) {
+function alternarEstado(tarjeta, tarea, botonEstado, indicadorEstado) {
   const completada = tarjeta.classList.toggle("tareaCompletada");
 
+  tarea.status = completada ? "COMPLETADA" : "PORHACER";
   indicadorEstado.textContent = completada ? "Completada" : "Pendiente";
   botonEstado.textContent = completada ? "Marcar pendiente" : "Marcar completada";
 }
 
-// ===== Crear tarjeta al enviar el formulario =====
-enviar.addEventListener("click", () => {
-  const nombre = tarea.value.trim();
-  const descripcion = descripcionTarea.value.trim();
-  const fecha = entregaFecha.value;
-
-  if (!nombre) {
-    alert("Escribe el nombre de la tarea.");
-    return;
-  }
-
+// ===== Pintar una tarea en la lista =====
+function crearTarjeta(tarea) {
   const tarjeta = document.createElement("div");
   tarjeta.className = "card mb-3";
+  tarjeta.dataset.id = tarea.id;
 
   const encabezado = document.createElement("div");
   encabezado.className = "card-header d-flex justify-content-between align-items-center";
 
   const prioridad = document.createElement("span");
-  prioridad.textContent = prioridadSeleccionada || "Sin prioridad";
+  prioridad.textContent = tarea.priority || "Sin prioridad";
 
   const indicadorEstado = document.createElement("span");
   indicadorEstado.className = "estadoTarea";
-  indicadorEstado.textContent = "Pendiente";
+  indicadorEstado.textContent = tarea.status === "COMPLETADA" ? "Completada" : "Pendiente";
 
   encabezado.append(prioridad, indicadorEstado);
 
@@ -63,32 +73,76 @@ enviar.addEventListener("click", () => {
 
   const titulo = document.createElement("h4");
   titulo.className = "card-title";
-  titulo.textContent = nombre;
+  titulo.textContent = tarea.name;
 
   const textoDescripcion = document.createElement("p");
   textoDescripcion.className = "card-text";
-  textoDescripcion.textContent = descripcion;
+  textoDescripcion.textContent = tarea.description;
 
   const textoFecha = document.createElement("p");
   textoFecha.className = "card-text";
-  textoFecha.textContent = fecha ? `Fecha de entrega: ${fecha}` : "";
+  textoFecha.textContent = tarea.dueDate ? `Fecha de entrega: ${tarea.dueDate}` : "";
 
   const botonEstado = document.createElement("button");
   botonEstado.type = "button";
   botonEstado.className = "estiloBotton";
   botonEstado.textContent = "Marcar completada";
   botonEstado.addEventListener("click", () => {
-    alternarEstado(tarjeta, botonEstado, indicadorEstado);
+    alternarEstado(tarjeta, tarea, botonEstado, indicadorEstado);
   });
 
   cuerpo.append(titulo, textoDescripcion, textoFecha, botonEstado);
   tarjeta.append(encabezado, cuerpo);
   listaTarjetas.append(tarjeta);
+}
 
-  // Limpiar el formulario
-  tarea.value = "";
-  descripcionTarea.value = "";
-  entregaFecha.value = "";
+// ===== Tarea 5: registrar tareas desde el formulario =====
+newTaskForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  limpiarErrores();
+
+  const name = campoTarea.value.trim();
+  const description = campoDescripcion.value.trim();
+  const dueDate = campoFecha.value;
+
+  let esValido = true;
+
+  if (!name) {
+    marcarError(campoTarea, errorTarea, "Escribe el nombre de la tarea.");
+    esValido = false;
+  }
+
+  if (!description) {
+    marcarError(campoDescripcion, errorDescripcion, "Escribe una descripción.");
+    esValido = false;
+  }
+
+  if (!dueDate) {
+    marcarError(campoFecha, errorFecha, "Selecciona una fecha de entrega.");
+    esValido = false;
+  }
+
+  // Solo se registra la tarea si la validación fue exitosa.
+  if (!esValido) {
+    return;
+  }
+
+  const nuevaTarea = taskManager.addTask(
+    name,
+    description,
+    dueDate,
+    "PORHACER",
+    prioridadSeleccionada || "Sin prioridad"
+  );
+
+  console.log("Tarea registrada:", nuevaTarea);
+  console.log("taskManager.tasks:", taskManager.tasks);
+
+  crearTarjeta(nuevaTarea);
+
+  // Limpiar el formulario y la prioridad seleccionada.
+  newTaskForm.reset();
   prioridadSeleccionada = "";
   botonesPrioridad.forEach((b) => b.classList.remove("prioridadActiva"));
 });

@@ -28,27 +28,32 @@
         <div class="row">
             <div class="col-3 text-center" id="agregarTarea">
                 <h3> Agregar Tarea </h3>
-                <div class="nombreTarea">
-                    <p class="parrafoTarea">Tarea</p>
-                    <input type="text" id="tarea">
-                </div>
-                <div class="descripcion">
-                    <p class="parrafoTarea">Descripcion de la Tarea</p>
-                    <input type="text" id="descripcion">
-                </div>
-                <div class="prioridad">
-                    <p class="parrafoTarea">prioridad</p>
-                    <button class="prioridadBoton">Baja</button>
-                    <button class="prioridadBoton">Media</button>
-                    <button class="prioridadBoton">Alta</button>
-                </div>
-                <div class="fechaEntrega">
-                    <p class="parrafoTarea">Fecha de entrega</p>
-                    <input type="date" id="entregaFecha">
-                </div>
-                <div>
-                    <button id="enviarFormulario">Enviar</button>
-                </div>
+                <form id="newTaskForm">
+                    <div class="nombreTarea">
+                        <label class="parrafoTarea" for="tarea">Tarea</label>
+                        <input type="text" id="tarea" class="form-control">
+                        <small class="errorCampo" id="errorTarea"></small>
+                    </div>
+                    <div class="descripcion">
+                        <label class="parrafoTarea" for="descripcion">Descripción de la Tarea</label>
+                        <input type="text" id="descripcion" class="form-control">
+                        <small class="errorCampo" id="errorDescripcion"></small>
+                    </div>
+                    <div class="prioridad">
+                        <p class="parrafoTarea">Prioridad</p>
+                        <button type="button" class="prioridadBoton">Baja</button>
+                        <button type="button" class="prioridadBoton">Media</button>
+                        <button type="button" class="prioridadBoton">Alta</button>
+                    </div>
+                    <div class="fechaEntrega">
+                        <label class="parrafoTarea" for="entregaFecha">Fecha de entrega</label>
+                        <input type="date" id="entregaFecha" class="form-control">
+                        <small class="errorCampo" id="errorFecha"></small>
+                    </div>
+                    <div>
+                        <button type="submit" id="enviarFormulario">Enviar</button>
+                    </div>
+                </form>
             </div>
             <!--Lista de Tareas-->
             <div class="col" id="listaTareas">
