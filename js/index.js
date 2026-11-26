@@ -1,9 +1,7 @@
-// ===== Instancia de TaskManager =====
-// El constructor recupera automáticamente las tareas guardadas en localStorage.
 const taskManager = new TaskManager();
 console.log(taskManager.tasks);
 
-// ===== Elementos del formulario y de la lista =====
+// Elementos del formulario y de la lista 
 const newTaskForm = document.querySelector("#newTaskForm");
 const campoTarea = document.querySelector("#tarea");
 const campoDescripcion = document.querySelector("#descripcion");
@@ -17,7 +15,7 @@ const errorFecha = document.querySelector("#errorFecha");
 
 let prioridadSeleccionada = "";
 
-// ===== Selección de prioridad =====
+// Selección de prioridad 
 botonesPrioridad.forEach((boton) => {
   boton.addEventListener("click", () => {
     prioridadSeleccionada = boton.textContent.trim();
@@ -27,7 +25,7 @@ botonesPrioridad.forEach((boton) => {
   });
 });
 
-// ===== Validación =====
+// Validación 
 function marcarError(campo, contenedorError, mensaje) {
   campo.classList.add("is-invalid");
   contenedorError.textContent = mensaje;
@@ -42,10 +40,8 @@ function limpiarErrores() {
   });
 }
 
-// ===== Eventos de la Lista de Tareas =====
-// Un solo listener para todas las tarjetas (delegación de eventos).
 listaTarjetas.addEventListener("click", (event) => {
-  // Tarea 4 - Parte 2: marcar / desmarcar como completada
+  // marcar / desmarcar como completada
   if (event.target.classList.contains("toggle-button")) {
     const parentTask = event.target.closest("[data-task-id]");
     const taskId = Number(parentTask.dataset.taskId);
@@ -62,10 +58,8 @@ listaTarjetas.addEventListener("click", (event) => {
     return;
   }
 
-  // Tarea 6: eliminar la tarea seleccionada
+  // eliminar la tarea seleccionada
   if (event.target.classList.contains("delete-button")) {
-    // closest() busca el contenedor que tiene data-task-id, igual que
-    // parentElement pero sin depender de cuántos niveles tenga la tarjeta.
     const parentTask = event.target.closest("[data-task-id]");
     const taskId = Number(parentTask.dataset.taskId);
 
@@ -75,7 +69,7 @@ listaTarjetas.addEventListener("click", (event) => {
   }
 });
 
-// ===== Tarea 5: registrar tareas desde el formulario =====
+// registrar tareas desde el formulario 
 newTaskForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -127,5 +121,4 @@ newTaskForm.addEventListener("submit", (event) => {
   botonesPrioridad.forEach((b) => b.classList.remove("prioridadActiva"));
 });
 
-// ===== Mostrar las tareas guardadas al cargar la página =====
 taskManager.render();

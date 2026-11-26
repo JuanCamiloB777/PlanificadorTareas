@@ -2,7 +2,7 @@
 const CLAVE_TAREAS = "tasks";
 const CLAVE_CURRENT_ID = "currentId";
 
-// Evita que el texto escrito por el usuario rompa el HTML de la tarjeta.
+// Evita que el texto escrito rompa el HTML de la tarjeta.
 function escaparHtml(texto) {
     return String(texto ?? "")
         .replace(/&/g, "&amp;")
@@ -19,8 +19,8 @@ class TaskManager {
         this.load();
     }
 
-    // Tarea 5: registra una nueva tarea y devuelve el objeto creado.
-    // El estado inicial siempre es PORHACER (regla de la actividad).
+    // registra una nueva tarea y devuelve el objeto creado.
+    // El estado inicial siempre es PORHACER.
     addTask(name, description, dueDate, status, priority = "Sin prioridad") {
         this.currentId++;
 
@@ -37,7 +37,6 @@ class TaskManager {
         return nuevaTarea;
     }
 
-    // Tarea 6: elimina la tarea cuyo id coincide con taskId.
     deleteTask(taskId) {
         const newTasks = [];
 
@@ -50,7 +49,7 @@ class TaskManager {
         this.tasks = newTasks;
     }
 
-    // Tarea 6: guarda las tareas y el contador en localStorage.
+    // guarda las tareas y el contador en localStorage.
     save() {
         localStorage.setItem(CLAVE_TAREAS, JSON.stringify(this.tasks));
         localStorage.setItem(CLAVE_CURRENT_ID, String(this.currentId));
@@ -98,7 +97,7 @@ class TaskManager {
         `;
     }
 
-    // Tarea 6: vuelve a pintar la lista con la información actualizada.
+    // vuelve a pintar la lista con la información actualizada.
     render() {
         const lista = document.querySelector("#listaTarjetas");
 

@@ -1,20 +1,27 @@
+body{
+    background-color: #212529;
+}
+
+h3,h1,h2,h4,.parrafoTarea{
+    color: #eff5f0;
+}
+
 #textoNavbar{
     margin-left: 20px;
 }
 
 #listaTareas{
-    border: 10px solid salmon;
+    border: 5px solid salmon;
 }
 
 
 #agregarTarea{
-    border: 10px solid salmon;
+    border: 5px solid salmon;
 }
 
 #navbar{
   max-width: 60%;
   margin: auto;
-  border-style:outset;
 }
 
 .nombre{
@@ -38,7 +45,6 @@
     background-color: #f1f1f1;
 }
 
-/* Mensajes de validación del formulario (Tarea 5) */
 .errorCampo{
     display: block;
     min-height: 1rem;
@@ -46,7 +52,6 @@
     font-size: 0.8rem;
 }
 
-/* Acciones de cada tarjeta (Tarea 6) */
 .card-actions{
     display: flex;
     align-items: center;
@@ -58,7 +63,6 @@
     margin-top: 0;
 }
 
-/* Botones de prioridad y de estado */
 .prioridadBoton{
     margin: 2px;
 }
@@ -83,7 +87,6 @@
     background-color: #f1f1f1;
 }
 
-/* Indicador de estado de la tarea */
 .estadoTarea{
     font-size: 0.8rem;
     padding: 4px 10px;
@@ -92,7 +95,6 @@
     color: #212529;
 }
 
-/* Tarea 4 - Parte 2: tarjeta marcada como completada */
 .tareaCompletada{
     background-color: #e8f5e9;
     border: 2px solid #2e7d32;
