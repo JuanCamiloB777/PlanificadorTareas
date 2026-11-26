@@ -1,0 +1,81 @@
+#textoNavbar{
+    margin-left: 20px;
+}
+
+#listaTareas{
+    border: 10px solid salmon;
+}
+
+
+#agregarTarea{
+    border: 10px solid salmon;
+}
+
+#navbar{
+  max-width: 60%;
+  margin: auto;
+  border-style:outset;
+}
+
+.nombre{
+    margin: auto;
+}
+.parrafoTarea{
+    margin: 3%;
+}
+
+#enviarFormulario{
+    margin: 5%;
+}
+
+/* Botones de prioridad y de estado */
+.prioridadBoton{
+    margin: 2px;
+}
+
+.prioridadActiva{
+    background-color: salmon;
+    color: #fff;
+    font-weight: bold;
+}
+
+.estiloBotton{
+    margin-top: 10px;
+    padding: 6px 14px;
+    border: 1px solid #6c757d;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #212529;
+    cursor: pointer;
+}
+
+.estiloBotton:hover{
+    background-color: #f1f1f1;
+}
+
+/* Indicador de estado de la tarea */
+.estadoTarea{
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background-color: #ffc107;
+    color: #212529;
+}
+
+/* Tarea 4 - Parte 2: tarjeta marcada como completada */
+.tareaCompletada{
+    background-color: #e8f5e9;
+    border: 2px solid #2e7d32;
+    color: #1b5e20;
+    opacity: 0.9;
+}
+
+.tareaCompletada .card-title{
+    text-decoration: line-through;
+    color: #2e7d32;
+}
+
+.tareaCompletada .estadoTarea{
+    background-color: #2e7d32;
+    color: #fff;
+}
