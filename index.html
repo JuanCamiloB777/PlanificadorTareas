@@ -17,16 +17,29 @@
 </head>
 
 <body>
-    <nav class="navbar bg-1 fg-2" id="navbar">
-        <div class="container-fluid">
-            <span class="navbar-brand mb-0 h1" id="textoNavbar"><h4>Planificador de Tareas</h4></span>
+    <!-- Botón y panel para personalizar el fondo -->
+    <div class="fondoControl y">
+        <button type="button" id="botonFondo" class="botonFondo btn btn-primary" aria-label="Cambiar fondo"
+            aria-expanded="false" title="Cambiar fondo">Cambiar Fondo</button>
+        <div class="panelFondo " id="panelFondo" hidden>
+            <p class="panelFondoTitulo">Fondo</p>
+
+            <label class="panelFondoLabel" for="colorFondo">Color</label>
+            <input type="color" id="colorFondo" class="form-control form-control-color" value="#212529">
+
+            <label class="panelFondoLabel" for="imagenFondo">Imagen</label>
+            <input type="file" id="imagenFondo" class="form-control form-control-sm" accept="image/*">
+
+            <button type="button" id="quitarFondo" class="btn btn-outline-light btn-sm mt-2 w-100">
+                Quitar fondo
+            </button>
         </div>
-    </nav>
+    </div>
 
     <!-- Agregar Tarea -->
-    <div class="container">
-        <div class="row">
-            <div class="col-3 text-center" id="agregarTarea">
+    <div class="container contenedorPrincipal">
+        <div class="row justify-content-center g-4">
+            <div class="col-12 col-md-6 text-center" id="agregarTarea">
                 <h3> Agregar Tarea </h3>
                 <form id="newTaskForm">
                     <div class="nombreTarea">
@@ -41,9 +54,9 @@
                     </div>
                     <div class="prioridad">
                         <p class="parrafoTarea">Prioridad</p>
-                        <button type="button" class="prioridadBoton">Baja</button>
-                        <button type="button" class="prioridadBoton">Media</button>
-                        <button type="button" class="prioridadBoton">Alta</button>
+                        <button type="button" class="prioridadBoton btn btn-primary">Baja</button>
+                        <button type="button" class="prioridadBoton btn btn-primary">Media</button>
+                        <button type="button" class="prioridadBoton btn btn-primary">Alta</button>
                     </div>
                     <div class="fechaEntrega">
                         <label class="parrafoTarea" for="entregaFecha">Fecha de entrega</label>
@@ -56,7 +69,7 @@
                 </form>
             </div>
             <!--Lista de Tareas-->
-            <div class="col" id="listaTareas">
+            <div class="col-12 col-md-6 text-center" id="listaTareas">
                 <h3>Lista de Tareas</h3>
                 <div id="listaTarjetas">
 

@@ -2,7 +2,7 @@ body{
     background-color: #212529;
 }
 
-h3,h1,h2,h4,.parrafoTarea{
+h5,h3,h1,h2,h4,.parrafoTarea{
     color: #eff5f0;
 }
 
@@ -10,18 +10,15 @@ h3,h1,h2,h4,.parrafoTarea{
     margin-left: 20px;
 }
 
-#listaTareas{
-    border: 5px solid salmon;
-}
-
-
-#agregarTarea{
-    border: 5px solid salmon;
-}
-
 #navbar{
   max-width: 60%;
   margin: auto;
+}
+
+/* Centra el formulario y la lista, cada uno con la mitad del ancho */
+.contenedorPrincipal{
+    max-width: 960px;
+    margin-top: 2rem;
 }
 
 .nombre{
@@ -68,7 +65,7 @@ h3,h1,h2,h4,.parrafoTarea{
 }
 
 .prioridadActiva{
-    background-color: salmon;
+    background-color: #0d6efd;
     color: #fff;
     font-weight: bold;
 }
@@ -111,3 +108,61 @@ h3,h1,h2,h4,.parrafoTarea{
     background-color: #2e7d32;
     color: #fff;
 }
+
+/* Tarea pendiente cuya fecha de entrega ya pasó */
+.tareaTardia{
+    border: 2px solid #dc3545;
+}
+
+.tareaTardia .estadoTarea{
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.fechaTardia{
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* Botón y panel para cambiar el fondo */
+.fondoControl{
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.panelFondo{
+    width: 220px;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: #2b3035;
+    border: 1px solid #6c757d;
+    color: #eff5f0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.panelFondoTitulo{
+    margin: 0 0 8px;
+    font-weight: bold;
+}
+
+.panelFondoLabel{
+    display: block;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+}
+
+/* Cuando el fondo es una imagen: que cubra toda la pantalla */
+body.fondoImagen{
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+

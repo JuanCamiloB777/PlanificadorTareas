@@ -17,6 +17,7 @@ https://www.figma.com/design/eRuqXODzDC9JhrDVMRxZI2/PlanificadorTareas?node-id=0
 - Marcar y desmarcar una tarea como completada (cambio de color, borde, tachado e indicador de estado).
 - Eliminar tareas con el botón **Eliminar** de cada tarjeta.
 - Persistencia en `localStorage`: las tareas y los cambios se mantienen al recargar.
+- Cambiar el fondo de la aplicación por un color o una imagen (también se guarda en `localStorage`).
 - Identificadores consecutivos por tarea mediante `currentId`.
 
 ## Tecnologías

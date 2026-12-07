@@ -12,6 +12,26 @@ function escaparHtml(texto) {
         .replace(/'/g, "&#039;");
 }
 
+// Devuelve la fecha de hoy como "YYYY-MM-DD" en la zona horaria local.
+// No usamos toISOString() porque trabaja en UTC y podría devolver otro día.
+function obtenerFechaHoyISO() {
+    const hoy = new Date();
+    const anio = hoy.getFullYear();
+    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoy.getDate()).padStart(2, "0");
+    return `${anio}-${mes}-${dia}`;
+}
+
+// Una tarea está tardía si sigue pendiente y su fecha de entrega ya pasó.
+// Comparar "YYYY-MM-DD" como texto equivale a comparar fechas.
+function esTareaTardia(task) {
+    if (task.status === "COMPLETADA" || !task.dueDate) {
+        return false;
+    }
+
+    return task.dueDate < obtenerFechaHoyISO();
+}
+
 class TaskManager {
     constructor(currentId = 0) {
         this.tasks = [];
@@ -72,22 +92,29 @@ class TaskManager {
     // Devuelve el HTML de una tarjeta de tarea.
     createTaskHtml(task) {
         const completada = task.status === "COMPLETADA";
-        const estado = completada ? "Completada" : "Pendiente";
+        const tardia = esTareaTardia(task);
+        const estado = completada ? "Completada" : tardia ? "Vencido" : "Pendiente";
+        const claseEstado = tardia ? " estadoTardia" : "";
         const textoBoton = completada ? "Marcar pendiente" : "Marcar completada";
         const fecha = task.dueDate
             ? `Fecha de entrega: ${escaparHtml(task.dueDate)}`
             : "";
+        const claseTarjeta = completada
+            ? " tareaCompletada"
+            : tardia
+                ? " tareaTardia"
+                : "";
 
         return `
-            <div class="card mb-3${completada ? " tareaCompletada" : ""}" data-task-id="${task.id}">
+            <div class="card mb-3${claseTarjeta}" data-task-id="${task.id}">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <span>${escaparHtml(task.priority || "Sin prioridad")}</span>
-                    <span class="estadoTarea">${estado}</span>
+                    <span class="estadoTarea${claseEstado}">${estado}</span>
                 </div>
                 <div class="card-body">
                     <h4 class="card-title">${escaparHtml(task.name)}</h4>
                     <p class="card-text">${escaparHtml(task.description)}</p>
-                    <p class="card-text">${fecha}</p>
+                    <p class="card-text${tardia ? " fechaTardia" : ""}">${fecha}</p>
                     <div class="card-actions">
                         <button type="button" class="estiloBotton toggle-button">${textoBoton}</button>
                         <button type="button" class="delete-button btn btn-danger">Eliminar</button>
@@ -102,7 +129,7 @@ class TaskManager {
         const lista = document.querySelector("#listaTarjetas");
 
         if (this.tasks.length === 0) {
-            lista.innerHTML = '<p class="text-center">No hay tareas registradas.</p>';
+            lista.innerHTML = '<h5 class="text-center">No hay tareas registradas.</h5>';
             return;
         }
 
