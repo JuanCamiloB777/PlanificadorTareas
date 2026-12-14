@@ -17,22 +17,44 @@
 </head>
 
 <body>
-    <!-- Botón y panel para personalizar el fondo -->
-    <div class="fondoControl y">
-        <button type="button" id="botonFondo" class="botonFondo btn btn-primary" aria-label="Cambiar fondo"
-            aria-expanded="false" title="Cambiar fondo">Cambiar Fondo</button>
-        <div class="panelFondo " id="panelFondo" hidden>
+    <!-- Botón y panel para personalizar fondo y apariencia -->
+    <div class="fondoControl">
+        <button type="button" id="botonFondo" class="botonFondo btn btn-primary" aria-label="Personalizar"
+            aria-expanded="false" title="Personalizar">Personalizar</button>
+        <div class="panelFondo" id="panelFondo" hidden>
             <p class="panelFondoTitulo">Fondo</p>
 
-            <label class="panelFondoLabel" for="colorFondo">Color</label>
+            <div class="galeriaFondos" id="galeriaFondos" aria-label="Fondos predefinidos"></div>
+
+            <label class="panelFondoLabel" for="colorFondo">Color del fondo</label>
             <input type="color" id="colorFondo" class="form-control form-control-color" value="#212529">
 
             <label class="panelFondoLabel" for="imagenFondo">Imagen</label>
             <input type="file" id="imagenFondo" class="form-control form-control-sm" accept="image/*">
 
-            <button type="button" id="quitarFondo" class="btn btn-outline-light btn-sm mt-2 w-100">
+            <label class="panelFondoLabel" for="opacidadFondo">Opacidad de la imagen</label>
+            <input type="range" id="opacidadFondo" class="form-range" min="0.1" max="0.9" step="0.05" value="0.55">
+
+            <button type="button" id="quitarFondo" class="botonQuitarFondo btn btn-sm mt-2 w-100">
                 Quitar fondo
             </button>
+
+            <hr>
+
+            <p class="panelFondoTitulo">Apariencia</p>
+
+            <span class="panelFondoLabel">Color de botones y detalles</span>
+            <div class="coloresAcento" id="coloresAcento" role="group"
+                aria-label="Colores predefinidos para botones y detalles"></div>
+
+            <label class="panelFondoLabel" for="colorAcento">Otro color</label>
+            <input type="color" id="colorAcento" class="form-control form-control-color" value="#0d6efd">
+
+            <label class="panelFondoLabel" for="densidadSelect">Espaciado de la lista</label>
+            <select id="densidadSelect" class="form-select form-select-sm">
+                <option value="comoda">Amplio</option>
+                <option value="compacta">Compacto</option>
+            </select>
         </div>
     </div>
 
@@ -40,8 +62,26 @@
     <div class="container contenedorPrincipal">
         <div class="row justify-content-center g-4">
             <div class="col-12 col-md-6 text-center" id="agregarTarea">
-                <h3> Agregar Tarea </h3>
-                <form id="newTaskForm">
+                <h3 id="tituloFormulario">Agregar Tarea</h3>
+                <div class="agregarRapido" id="agregarRapido">
+                    <label class="parrafoTarea" for="textoRapido">Agregar rápido</label>
+                    <div class="agregarRapidoFila">
+                        <input type="text" id="textoRapido" class="form-control form-control-sm"
+                            placeholder="Ej.: Pagar la luz mañana prioridad alta #Casa"
+                            autocomplete="off" aria-describedby="ayudaRapido">
+                        <button type="button" id="botonRellenar" class="estiloBotton"
+                            title="Rellenar el formulario con el texto">Rellenar</button>
+                    </div>
+                    <small class="ayudaRapido" id="ayudaRapido">
+                        Detecta fechas: («mañana», «el viernes», «15/12»), prioridad:
+                        («prioridad alta», «urgente») y categorías: («#Casa», ya creadas). La
+                        descripción va después de : o  - . Revisa el formulario antes de
+                        guardar.
+                    </small>
+                    <div class="resultadoRapido" id="resultadoRapido" aria-live="polite" hidden></div>
+                    <small class="errorCampo" id="errorRapido" role="alert"></small>
+                </div>
+                <form id="newTaskForm" novalidate>
                     <div class="nombreTarea">
                         <label class="parrafoTarea" for="tarea">Tarea</label>
                         <input type="text" id="tarea" class="form-control">
@@ -52,31 +92,110 @@
                         <input type="text" id="descripcion" class="form-control">
                         <small class="errorCampo" id="errorDescripcion"></small>
                     </div>
+                    <div class="fotoFormulario">
+                        <label class="parrafoTarea" for="fotoTarea">Foto (opcional)</label>
+                        <input type="file" id="fotoTarea" class="form-control form-control-sm" accept="image/*">
+                        <small class="errorCampo" id="errorFoto"></small>
+                        <div class="vistaPreviaFoto" id="vistaPreviaFoto" hidden>
+                            <img id="imagenPrevia" alt="Vista previa de la foto de la tarea">
+                            <button type="button" id="quitarFoto" class="estiloBotton">Quitar foto</button>
+                        </div>
+                    </div>
                     <div class="prioridad">
                         <p class="parrafoTarea">Prioridad</p>
-                        <button type="button" class="prioridadBoton btn btn-primary">Baja</button>
-                        <button type="button" class="prioridadBoton btn btn-primary">Media</button>
-                        <button type="button" class="prioridadBoton btn btn-primary">Alta</button>
+                        <button type="button" class="prioridadBoton btn btn-outline-primary">Baja</button>
+                        <button type="button" class="prioridadBoton btn btn-outline-primary">Media</button>
+                        <button type="button" class="prioridadBoton btn btn-outline-primary">Alta</button>
+                    </div>
+                    <div class="categoria">
+                        <label class="parrafoTarea" for="categoriaTarea">Categoría</label>
+                        <div class="categoriaFila">
+                            <select id="categoriaTarea" class="form-select form-select-sm"></select>
+                            <button type="button" id="nuevaCategoria" class="estiloBotton"
+                                aria-expanded="false" aria-controls="panelCategoria">Nueva</button>
+                        </div>
+                        <div class="panelCategoria" id="panelCategoria" hidden>
+                            <div class="categoriaFila">
+                                <input type="text" id="nombreCategoria" class="form-control form-control-sm"
+                                    maxlength="30" placeholder="Nombre de la categoría"
+                                    aria-label="Nombre de la categoría">
+                                <input type="color" id="colorCategoria" class="form-control form-control-color"
+                                    value="#0d6efd" aria-label="Color de la categoría">
+                            </div>
+                            <small class="errorCampo" id="errorCategoria"></small>
+                            <div class="categoriaFila">
+                                <button type="button" id="guardarCategoria" class="estiloBotton">Crear</button>
+                                <button type="button" id="cancelarCategoria" class="estiloBotton">Cancelar</button>
+                            </div>
+                            <div class="listaCategorias" id="listaCategorias"></div>
+                        </div>
                     </div>
                     <div class="fechaEntrega">
                         <label class="parrafoTarea" for="entregaFecha">Fecha de entrega</label>
                         <input type="date" id="entregaFecha" class="form-control">
+                        <div class="presetsFecha">
+                            <button type="button" class="fechaPreset" data-dias="0">Hoy</button>
+                            <button type="button" class="fechaPreset" data-dias="1">Mañana</button>
+                            <button type="button" class="fechaPreset" data-dias="7">+7 días</button>
+                        </div>
                         <small class="errorCampo" id="errorFecha"></small>
                     </div>
-                    <div>
-                        <button type="submit" id="enviarFormulario">Enviar</button>
+                    <div class="formAcciones">
+                        <button type="submit" id="enviarFormulario">Agregar tarea</button>
+                        <button type="button" id="cancelarEdicion" class="estiloBotton" hidden>Cancelar</button>
                     </div>
                 </form>
             </div>
             <!--Lista de Tareas-->
-            <div class="col-12 col-md-6 text-center" id="listaTareas">
+            <div class="col-12 col-md-6" id="listaTareas">
                 <h3>Lista de Tareas</h3>
+
+                <div class="filtrosTareas">
+                    <input type="search" id="buscadorTareas" class="form-control form-control-sm"
+                        placeholder="Buscar por nombre, descripción o subtarea..." aria-label="Buscar tareas">
+                    <div class="filtrosSecundarios">
+                        <select id="ordenTareas" class="form-select form-select-sm" aria-label="Ordenar tareas">
+                            <option value="creacion">Orden de creación</option>
+                            <option value="fecha">Fecha de entrega</option>
+                            <option value="prioridad">Prioridad</option>
+                            <option value="nombre">Nombre</option>
+                            <option value="estado">Estado</option>
+                        </select>
+                        <select id="filtroCategoria" class="form-select form-select-sm"
+                            aria-label="Filtrar por categoría"></select>
+                    </div>
+                    <div class="botonesFiltro" role="group" aria-label="Filtrar tareas">
+                        <button type="button" class="filtroBoton filtroActivo" data-filtro="todas"
+                            aria-pressed="true">
+                            Todas <span class="contadorFiltro" data-contador="todas">0</span>
+                        </button>
+                        <button type="button" class="filtroBoton" data-filtro="pendientes"
+                            aria-pressed="false">
+                            Pendientes <span class="contadorFiltro" data-contador="pendientes">0</span>
+                        </button>
+                        <button type="button" class="filtroBoton" data-filtro="vencidas"
+                            aria-pressed="false">
+                            Vencidas <span class="contadorFiltro" data-contador="vencidas">0</span>
+                        </button>
+                        <button type="button" class="filtroBoton" data-filtro="completadas"
+                            aria-pressed="false">
+                            Completadas <span class="contadorFiltro" data-contador="completadas">0</span>
+                        </button>
+                    </div>
+                </div>
+
                 <div id="listaTarjetas">
 
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- Visor para ampliar la foto de una tarea -->
+    <dialog id="visorFoto" class="visorFoto">
+        <button type="button" id="cerrarVisorFoto" class="cerrarVisor" aria-label="Cerrar foto">&times;</button>
+        <img id="imagenVisor" alt="">
+    </dialog>
 </body>
 
 </html>
